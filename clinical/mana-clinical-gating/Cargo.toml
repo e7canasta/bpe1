@@ -1,0 +1,25 @@
+[package]
+name = "mana-clinical-gating"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+description = "Clinical perceptor subsystem — shared shell, gating, publish for all perceptor drivers"
+
+[dependencies]
+anyhow.workspace = true
+bytemuck.workspace = true
+iceoryx2.workspace = true
+mana-bus = { workspace = true, features = ["serde"] }
+mana-pulse.workspace = true
+mana-safety.workspace = true
+mana-types.workspace = true
+serde.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+toml.workspace = true
+
+[lints]
+workspace = true

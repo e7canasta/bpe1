@@ -1,0 +1,23 @@
+[package]
+name = "mana-attention"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+description = "MRP degenerado: traduce estado clinico → set activo de perceptores, reconcilia contra observado, emite CtlCommand ACTIVATE/DEACTIVATE"
+
+[dependencies]
+anyhow.workspace = true
+bytemuck.workspace = true
+mana-bus.workspace = true
+mana-pulse.workspace = true
+mana-types.workspace = true
+mana-utils.workspace = true
+serde.workspace = true
+toml.workspace = true
+tracing.workspace = true
+tracing-subscriber = "0.3"
+
+[lints]
+workspace = true

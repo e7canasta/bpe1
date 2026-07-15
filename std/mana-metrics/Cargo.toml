@@ -1,0 +1,11 @@
+[package]
+name = "mana-metrics"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Zero-dependency metrics primitives — counters, histograms, and a freshness-based readiness state machine for the Mana OS"
+keywords = ["metrics", "counters", "histogram", "observability", "readiness"]
+categories = ["development-tools::debugging", "os"]
+
+[dependencies]

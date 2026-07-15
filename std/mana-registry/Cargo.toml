@@ -1,0 +1,13 @@
+[package]
+name = "mana-registry"
+version.workspace = true
+edition.workspace = true
+description = "Canonical topic registry: TOML parsing, topological order, static config validation"
+
+[dependencies]
+toml.workspace = true
+serde.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+mana-types.workspace = true
+mana-utils.workspace = true

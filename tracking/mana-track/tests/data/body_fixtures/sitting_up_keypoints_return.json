@@ -1,0 +1,33 @@
+{
+  "name": "sitting_up_keypoints_return",
+  "description": "Patient sits up — keypoints return after gap, head should be Measured again",
+  "config": {
+    "bed_zone": [[0.1, 0.1], [0.9, 0.1], [0.85, 0.9], [0.15, 0.9]],
+    "max_dt_secs": 2.0
+  },
+  "ticks": [
+    {
+      "ts_ns": 1000000000,
+      "keypoints": [
+        {"id": 0, "x": 0.50, "y": 0.20, "confidence": 0.9},
+        {"id": 5, "x": 0.42, "y": 0.45, "confidence": 0.85},
+        {"id": 6, "x": 0.58, "y": 0.45, "confidence": 0.85}
+      ],
+      "expected": {"head": {"provenance": "Measured"}}
+    },
+    {
+      "ts_ns": 1033333333,
+      "keypoints": [],
+      "expected": {"head": {"provenance": "InferredFromPrior"}}
+    },
+    {
+      "ts_ns": 1066666666,
+      "keypoints": [
+        {"id": 0, "x": 0.50, "y": 0.15, "confidence": 0.85},
+        {"id": 5, "x": 0.44, "y": 0.35, "confidence": 0.8},
+        {"id": 6, "x": 0.56, "y": 0.35, "confidence": 0.8}
+      ],
+      "expected": {"head": {"provenance": "Measured"}}
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+[package]
+name = "mana-scene-spatial"
+version.workspace = true
+edition.workspace = true
+description = "Scene spatial: Entity → zones → role-enriched /Scene (scene₀, ADR-002/ADR-005)"
+
+[dependencies]
+mana-types = { workspace = true, features = ["iceoryx2"] }
+mana-geometry.workspace = true
+mana-bus = { workspace = true, features = ["serde"] }
+mana-pulse.workspace = true
+mana-component.workspace = true
+mana-signal.workspace = true
+bytemuck.workspace = true
+iceoryx2.workspace = true
+clap.workspace = true
+serde.workspace = true
+toml.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+anyhow.workspace = true
+
+[dev-dependencies]
+# End-to-end seam test: drive the real scene₀ (this crate: PoiLock + role)
+# → scene₁ (clinical state machine) chain with synthetic pose. Acyclic:
+# mana-scene-clinical does not depend on mana-scene-spatial.
+mana-scene-clinical.workspace = true

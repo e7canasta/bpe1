@@ -1,0 +1,15 @@
+[package]
+name = "mana-safety"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Fail-visible degradation emitter — standalone /Health/degraded publisher for the mana operating system"
+
+[dependencies]
+mana-types = { workspace = true, features = ["iceoryx2"] }
+mana-bus.workspace = true
+tracing.workspace = true
+iceoryx2.workspace = true
+bytemuck.workspace = true
+anyhow.workspace = true

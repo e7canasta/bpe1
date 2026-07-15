@@ -1,0 +1,9 @@
+[package]
+name = "mana-disk"
+version.workspace = true
+edition.workspace = true
+description = "Disk space monitoring and retention policy"
+
+[dependencies]
+serde.workspace = true
+libc = "0.2"

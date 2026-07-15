@@ -1,0 +1,23 @@
+[package]
+name = "mana-bed-monitor"
+version.workspace = true
+edition.workspace = true
+description = "Bed-monitoring sink: /Scene → room FSM → assisted / in-bed / get-up alerts"
+
+[[bin]]
+name = "mana-bed-monitor"
+path = "src/main.rs"
+
+[dependencies]
+mana-types = { workspace = true, features = ["iceoryx2"] }
+mana-bus = { workspace = true, features = ["serde"] }
+mana-component.workspace = true
+mana-pulse.workspace = true
+bytemuck.workspace = true
+iceoryx2.workspace = true
+clap.workspace = true
+serde.workspace = true
+toml.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+anyhow.workspace = true

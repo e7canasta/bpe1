@@ -1,0 +1,27 @@
+[package]
+name = "mana-rtsp"
+version.workspace = true
+edition.workspace = true
+description = "RTSP video source infrastructure: decode, session, reconnect"
+
+[features]
+default = []
+vaapi = []
+
+[dependencies]
+mana-video.workspace = true
+mana-types.workspace = true
+retina.workspace = true
+ffmpeg-next.workspace = true
+url.workspace = true
+futures.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+tracing-subscriber.workspace = true
+
+[[example]]
+name = "rtsp_probe"

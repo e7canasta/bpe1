@@ -1,0 +1,32 @@
+[package]
+name = "mana-bus"
+version = "0.1.0"
+edition = "2021"
+description = "Typed pub/sub message bus — iceoryx2 transport with HeaderTail wire pattern"
+license = "Apache-2.0"
+
+[dependencies]
+bytemuck.workspace = true
+iceoryx2.workspace = true
+mana-types.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+serde = { workspace = true, optional = true }
+toml = { workspace = true, optional = true }
+
+[features]
+# On by default: the host `[bus]` caps in `mana.toml` must be read *identically*
+# by every process that creates a service (iceoryx2 fixes caps at creation and
+# open_or_create requires agreement). Gating that read behind an opt-in feature
+# would let one binary read `mana.toml` while another falls back to the floor —
+# a silent cap mismatch. Default-on closes that gap; a consumer that truly wants
+# the serde-free core can still `default-features = false`.
+default = ["serde"]
+# TOML-deserializable config: `QosConfig` (`[qos]`) and the host `[bus]` caps
+# (`mana.toml`). The core `QosProfile`/`BusCaps` mechanisms are serde-free; only
+# the file-parsing helpers are gated.
+serde = ["dep:serde", "dep:toml"]
+
+[dev-dependencies]
+anyhow.workspace = true
+toml.workspace = true

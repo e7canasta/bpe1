@@ -1,0 +1,28 @@
+[package]
+name = "mana-perceptor-pose"
+version = "0.1.0"
+edition = "2021"
+description = "Pose perceptor daemon — owns classify_posture, emits PostureLying/PostureUpright carriers"
+license = "Apache-2.0"
+
+[[bin]]
+name = "mana-perceptor-pose"
+path = "src/main.rs"
+
+[lib]
+name = "mana_perceptor_pose"
+path = "src/lib.rs"
+
+[dependencies]
+anyhow.workspace = true
+bytemuck.workspace = true
+iceoryx2.workspace = true
+mana-bus = { workspace = true, features = ["serde"] }
+mana-clinical-gating.workspace = true
+mana-clinical-states.workspace = true
+mana-component.workspace = true
+mana-pulse.workspace = true
+mana-types.workspace = true
+serde.workspace = true
+toml.workspace = true
+tracing.workspace = true

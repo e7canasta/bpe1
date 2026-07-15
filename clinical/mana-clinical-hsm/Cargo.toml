@@ -1,0 +1,31 @@
+[package]
+name = "mana-clinical-hsm"
+description = "HSM clinical engine — BedOccupancy + RoomOccupancy behind ClinicalEngine trait"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+mana-clinical-engine = { workspace = true }
+mana-clinical-states = { workspace = true }
+mana-pulse = { workspace = true }
+mana-types = { workspace = true }
+serde = { workspace = true }
+toml = { workspace = true }
+tracing = { workspace = true }
+anyhow = { workspace = true }
+
+[dev-dependencies]
+toml = { workspace = true }
+mana-clinical-engine = { workspace = true }
+mana-clinical-states = { workspace = true }
+mana-types = { workspace = true }
+# Full-chain integration test: drive the REAL pose-perceptor distillation
+# (classify_pose → build_posture_wire) into the engine's signal-mode. Acyclic —
+# the pose perceptor does not depend on the hsm engine.
+mana-perceptor-pose = { path = "../mana-perceptor-pose" }
+
+[lints]
+workspace = true

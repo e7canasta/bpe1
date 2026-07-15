@@ -1,0 +1,22 @@
+[package]
+name = "mana-scene-clinical"
+version.workspace = true
+edition.workspace = true
+description = "Scene clinical boundary node: subscribes /Scene, delegates to ClinicalEngine, publishes /SceneEvent"
+
+[dependencies]
+mana-types = { workspace = true, features = ["iceoryx2"] }
+mana-bus = { workspace = true, features = ["serde"] }
+mana-pulse.workspace = true
+mana-component.workspace = true
+mana-clinical-engine.workspace = true
+mana-clinical-flat.workspace = true
+mana-clinical-hsm.workspace = true
+bytemuck.workspace = true
+iceoryx2.workspace = true
+clap.workspace = true
+serde.workspace = true
+toml.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+anyhow.workspace = true

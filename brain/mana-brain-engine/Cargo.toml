@@ -1,0 +1,15 @@
+[package]
+name = "mana-brain-engine"
+version = "0.1.0"
+edition.workspace = true
+description = "FSM tree scheduler — FsmTree, TwinEngine, assembly (kernel, domain-free)"
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+mana-fsm = { workspace = true }
+mana-signal = { workspace = true }
+
+[lints]
+workspace = true

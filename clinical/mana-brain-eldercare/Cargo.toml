@@ -1,0 +1,18 @@
+[package]
+name = "mana-brain-eldercare"
+version = "0.1.0"
+edition.workspace = true
+description = "Eldercare domain pack — RoomOccupancy FSM composable capability"
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+mana-fsm = { workspace = true }
+mana-brain-engine = { workspace = true }
+mana-signal = { workspace = true }
+
+[dev-dependencies]
+
+[lints]
+workspace = true

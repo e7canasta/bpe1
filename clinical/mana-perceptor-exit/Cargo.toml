@@ -1,0 +1,27 @@
+[package]
+name = "mana-perceptor-exit"
+version = "0.1.0"
+edition = "2021"
+description = "Bed-exit perceptor daemon — emits BedExit stimulus when posture absence exceeds timeout"
+license = "Apache-2.0"
+
+[[bin]]
+name = "mana-perceptor-exit"
+path = "src/main.rs"
+
+[lib]
+name = "mana_perceptor_exit"
+path = "src/lib.rs"
+
+[dependencies]
+anyhow.workspace = true
+bytemuck.workspace = true
+iceoryx2.workspace = true
+mana-bus = { workspace = true, features = ["serde"] }
+mana-clinical-gating.workspace = true
+mana-component.workspace = true
+mana-pulse.workspace = true
+mana-types.workspace = true
+serde.workspace = true
+toml.workspace = true
+tracing.workspace = true

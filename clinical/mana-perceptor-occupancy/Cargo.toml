@@ -1,0 +1,27 @@
+[package]
+name = "mana-perceptor-occupancy"
+version = "0.1.0"
+edition = "2021"
+description = "Occupancy perceptor daemon — distils Occupancy carrier signal from world0 zone events"
+license = "Apache-2.0"
+
+[[bin]]
+name = "mana-perceptor-occupancy"
+path = "src/main.rs"
+
+[lib]
+name = "mana_perceptor_occupancy"
+path = "src/lib.rs"
+
+[dependencies]
+anyhow.workspace = true
+bytemuck.workspace = true
+iceoryx2.workspace = true
+mana-bus = { workspace = true, features = ["serde"] }
+mana-clinical-gating.workspace = true
+mana-component.workspace = true
+mana-pulse.workspace = true
+mana-types.workspace = true
+serde.workspace = true
+toml.workspace = true
+tracing.workspace = true

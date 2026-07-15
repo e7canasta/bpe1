@@ -1,0 +1,29 @@
+# Story 04: Crowded scene triggers elevated alert.
+
+[config]
+name = "crowded_scene_alert"
+guard_interval_ms = 200
+enter_debounce_ms = 400
+leave_debounce_ms = 600
+crowded_threshold = 3
+
+[[tick]]
+time_ms = 0
+bboxes = [[100, 100, 40, 70], [200, 100, 40, 70], [300, 100, 40, 70], [400, 100, 40, 70]]
+
+[[tick]]
+time_ms = 200
+bboxes = [[100, 100, 40, 70], [200, 100, 40, 70], [300, 100, 40, 70], [400, 100, 40, 70]]
+
+[[tick]]
+time_ms = 400
+bboxes = [[100, 100, 40, 70], [200, 100, 40, 70], [300, 100, 40, 70], [400, 100, 40, 70]]
+
+[[tick]]
+time_ms = 600
+bboxes = [[100, 100, 40, 70], [200, 100, 40, 70], [300, 100, 40, 70], [400, 100, 40, 70]]
+
+[[expect]]
+tick = 3
+state = "Crowded"
+events = ["StateChange:presence:Clear->Crowded", "Alert:info:crowded_detected"]

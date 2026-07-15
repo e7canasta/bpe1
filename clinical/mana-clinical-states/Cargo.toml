@@ -1,0 +1,21 @@
+[package]
+name = "mana-clinical-states"
+description = "Pure clinical FSM state machines — BedOccupancy HSM, RoomOccupancy, ResidentActivity, PLC timers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+mana-fsm = { workspace = true }
+mana-brain-engine = { workspace = true }
+mana-signal = { workspace = true }
+serde = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+
+[lints]
+workspace = true

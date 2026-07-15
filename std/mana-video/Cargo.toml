@@ -1,0 +1,23 @@
+[package]
+name = "mana-video"
+version.workspace = true
+edition.workspace = true
+description = "Video decoding commons: FrameDecoder trait, BufferPool, pixel format utils"
+
+[dependencies]
+mana-types.workspace = true
+ffmpeg-next.workspace = true
+tracing.workspace = true
+anyhow.workspace = true
+tokio.workspace = true
+serde.workspace = true
+toml.workspace = true
+
+[[example]]
+name = "pack_stride"
+
+[[example]]
+name = "buffer_pool"
+
+[[example]]
+name = "frame_decoder"

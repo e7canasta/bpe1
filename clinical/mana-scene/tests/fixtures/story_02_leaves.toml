@@ -1,0 +1,46 @@
+# Story 02: Person leaves and scene clears after leave debounce.
+
+[config]
+name = "person_leaves_scene_clears"
+guard_interval_ms = 200
+enter_debounce_ms = 400
+leave_debounce_ms = 600
+crowded_threshold = 5
+
+[[tick]]
+time_ms = 0
+bboxes = [[100, 100, 50, 80]]
+
+[[tick]]
+time_ms = 200
+bboxes = [[110, 90, 50, 80]]
+
+[[tick]]
+time_ms = 400
+bboxes = [[115, 95, 50, 80]]
+
+[[tick]]
+time_ms = 600
+bboxes = []
+
+[[tick]]
+time_ms = 800
+bboxes = []
+
+[[tick]]
+time_ms = 1000
+bboxes = []
+
+[[tick]]
+time_ms = 1200
+bboxes = []
+
+[[expect]]
+tick = 3
+state = "Occupied"
+events = ["StateChange:presence:Clear->Occupied", "Alert:info:person_detected"]
+
+[[expect]]
+tick = 6
+state = "Clear"
+events = ["StateChange:presence:Occupied->Clear", "Alert:info:scene_clear"]

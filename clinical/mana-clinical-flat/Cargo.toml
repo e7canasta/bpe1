@@ -1,0 +1,15 @@
+[package]
+name = "mana-clinical-flat"
+version.workspace = true
+edition.workspace = true
+description = "Flat clinical engine — BedMonitor state machine behind ClinicalEngine trait"
+
+[dependencies]
+mana-types.workspace = true
+mana-clinical-engine.workspace = true
+mana-geometry.workspace = true
+mana-pulse.workspace = true
+serde.workspace = true
+toml.workspace = true
+tracing.workspace = true
+anyhow.workspace = true

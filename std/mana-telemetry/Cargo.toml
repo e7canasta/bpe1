@@ -1,0 +1,14 @@
+[package]
+name = "mana-telemetry"
+version.workspace = true
+edition.workspace = true
+description = "Supervisor telemetry: heartbeat pulse monitoring, alarm publication"
+
+[dependencies]
+anyhow.workspace = true
+tracing.workspace = true
+mana-types.workspace = true
+mana-utils.workspace = true
+mana-bus.workspace = true
+bytemuck.workspace = true
+tokio = { workspace = true, features = ["sync"] }

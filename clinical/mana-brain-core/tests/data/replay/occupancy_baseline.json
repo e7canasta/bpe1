@@ -1,0 +1,187 @@
+{
+  "name": "recorded",
+  "ticks": [
+    {
+      "input": {
+        "bboxes": [
+          {
+            "x": 100,
+            "y": 50,
+            "w": 80,
+            "h": 200,
+            "conf": 0.9
+          }
+        ],
+        "keypoints": [],
+        "detections": [],
+        "class_predictions": [],
+        "masks": [],
+        "duration_ms": 0.0
+      },
+      "events": [
+        {
+          "type": "statechange",
+          "fsm": "room_occupancy",
+          "from": "unknown",
+          "to": "person_present"
+        }
+      ]
+    },
+    {
+      "input": {
+        "bboxes": [
+          {
+            "x": 100,
+            "y": 50,
+            "w": 80,
+            "h": 200,
+            "conf": 0.9
+          }
+        ],
+        "keypoints": [],
+        "detections": [],
+        "class_predictions": [],
+        "masks": [],
+        "duration_ms": 0.0
+      },
+      "events": []
+    },
+    {
+      "input": {
+        "bboxes": [
+          {
+            "x": 100,
+            "y": 50,
+            "w": 80,
+            "h": 200,
+            "conf": 0.9
+          }
+        ],
+        "keypoints": [],
+        "detections": [],
+        "class_predictions": [],
+        "masks": [],
+        "duration_ms": 0.0
+      },
+      "events": []
+    },
+    {
+      "input": {
+        "bboxes": [],
+        "keypoints": [],
+        "detections": [],
+        "class_predictions": [],
+        "masks": [],
+        "duration_ms": 0.0
+      },
+      "events": []
+    },
+    {
+      "input": {
+        "bboxes": [],
+        "keypoints": [],
+        "detections": [],
+        "class_predictions": [],
+        "masks": [],
+        "duration_ms": 0.0
+      },
+      "events": []
+    },
+    {
+      "input": {
+        "bboxes": [],
+        "keypoints": [],
+        "detections": [],
+        "class_predictions": [],
+        "masks": [],
+        "duration_ms": 0.0
+      },
+      "events": []
+    },
+    {
+      "input": {
+        "bboxes": [],
+        "keypoints": [],
+        "detections": [],
+        "class_predictions": [],
+        "masks": [],
+        "duration_ms": 0.0
+      },
+      "events": []
+    },
+    {
+      "input": {
+        "bboxes": [],
+        "keypoints": [],
+        "detections": [],
+        "class_predictions": [],
+        "masks": [],
+        "duration_ms": 0.0
+      },
+      "events": []
+    },
+    {
+      "input": {
+        "bboxes": [],
+        "keypoints": [],
+        "detections": [],
+        "class_predictions": [],
+        "masks": [],
+        "duration_ms": 0.0
+      },
+      "events": []
+    },
+    {
+      "input": {
+        "bboxes": [],
+        "keypoints": [],
+        "detections": [],
+        "class_predictions": [],
+        "masks": [],
+        "duration_ms": 0.0
+      },
+      "events": []
+    },
+    {
+      "input": {
+        "bboxes": [],
+        "keypoints": [],
+        "detections": [],
+        "class_predictions": [],
+        "masks": [],
+        "duration_ms": 0.0
+      },
+      "events": []
+    },
+    {
+      "input": {
+        "bboxes": [],
+        "keypoints": [],
+        "detections": [],
+        "class_predictions": [],
+        "masks": [],
+        "duration_ms": 0.0
+      },
+      "events": []
+    },
+    {
+      "input": {
+        "bboxes": [],
+        "keypoints": [],
+        "detections": [],
+        "class_predictions": [],
+        "masks": [],
+        "duration_ms": 0.0
+      },
+      "events": [
+        {
+          "type": "statechange",
+          "fsm": "room_occupancy",
+          "from": "person_present",
+          "to": "empty"
+        }
+      ]
+    }
+  ],
+  "config_hash": "f8544e4bcc00eb44"
+}

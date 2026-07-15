@@ -1,0 +1,45 @@
+# mana-bed-monitor — standalone config.
+# Run:  mana-bed-monitor --config crates/clinical/mana-bed-monitor/bed_monitor.toml
+# Subscribes to <service_prefix>/Scene (published by mana-scene-spatial) and
+# raises room bed-monitoring events on the tracing bus.
+
+[stream]
+id = "bed-monitor"
+
+[bus]
+backend = "iceoryx2"
+service_prefix = "mana"
+
+# FSM tunables (frame counts, ~1 Hz pipeline). All optional — defaults shown.
+[bed_monitor]
+# Cold-start: lone POI must hold this many frames to be called the resident
+# (a witnessed Active→POI settle confirms immediately, ignoring this).
+resident_confirm_frames = 3
+# Lone resident must read Active this many frames before the get-up alert.
+getup_confirm_frames = 1
+# Consecutive 0-person frames before declaring the room empty (rides dropouts).
+empty_confirm_frames = 3
+# Periodic snapshot of the current state (0 = off). Without it, a recorder that
+# joins mid-stream captures nothing until the next transition → empty bag.
+heartbeat_secs = 10
+# Append-only JSON-lines event log (neutral path) tailed by the panel bridge.
+# "" = off. The node stays UI-agnostic; the last line is the current state.
+event_log_path = "/tmp/mana/panel/events.jsonl"
+
+# In-bed posture substate (opt-in). Only evaluated while the resident is POI in
+# bed. Subscribes to /Pose only when enabled = true. Head off/at-edge escalates
+# to a strong (fall-risk) alert; hands/feet at the edge are warnings.
+[bed_monitor.in_bed]
+enabled = false
+bed_zone = "bed"        # zone name in /Scene to test keypoints against
+edge_margin = 0.05      # border band = 5% of bed width/height per side
+min_confidence = 0.3    # keypoint below this = not visible, ignored
+confirm_frames = 3      # debounce for substate transitions
+pose_stale_ms = 2000    # /Pose older than this → do not evaluate
+monitor_head = true
+monitor_hands = true
+monitor_feet = true
+
+[health]
+data_stale_ms = 10000
+drop_alarm_threshold = 10

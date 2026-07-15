@@ -1,0 +1,21 @@
+[package]
+name = "mana-types"
+version = "0.1.0"
+edition = "2021"
+description = "Shared POD types for the mana-bed-monitor vision pipeline. Zero-copy, no_std, #[repr(C)]."
+license = "Apache-2.0"
+
+[features]
+default = ["std"]
+std = ["dep:libc"]
+iceoryx2 = ["dep:iceoryx2-bb-elementary-traits"]
+
+[dependencies]
+bytemuck.workspace = true
+# Only used (under `std`) for clock_gettime(CLOCK_MONOTONIC) — the boot-monotonic
+# wire clock that std::time::Instant cannot expose cross-process. See lib.rs.
+libc = { version = "0.2", optional = true }
+iceoryx2-bb-elementary-traits = { version = "0.6", optional = true }
+
+[dev-dependencies]
+proptest.workspace = true

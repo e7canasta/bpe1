@@ -1,0 +1,11 @@
+[package]
+name = "mana-bag-annotate"
+version.workspace = true
+edition.workspace = true
+description = "Frame annotation overlays for mana-bag recordings (bounding boxes, keypoints, scene zones)"
+
+[dependencies]
+mana-types.workspace = true
+mana-annotate.workspace = true
+image.workspace = true
+imageproc.workspace = true

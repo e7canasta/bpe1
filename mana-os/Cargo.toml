@@ -1,0 +1,21 @@
+[package]
+name = "mana-os"
+version.workspace = true
+edition.workspace = true
+description = "Mana OS SDK — single-dependency umbrella for building mana bus nodes"
+license.workspace = true
+
+[dependencies]
+mana-types.workspace = true
+mana-bus.workspace = true
+mana-pulse.workspace = true
+mana-component.workspace = true
+
+# iceoryx2 defines the `BusHandle` transport type alias.
+# anyhow + bytemuck are re-exported (mana_os::anyhow / mana_os::bytemuck) so node
+# authors don't add them directly. `tracing` is intentionally NOT a dep here: it
+# is a macro crate that cannot be re-exported, and mana-component::run() already
+# initializes the subscriber — node authors add `tracing` to their own Cargo.toml.
+iceoryx2.workspace = true
+bytemuck.workspace = true
+anyhow.workspace = true

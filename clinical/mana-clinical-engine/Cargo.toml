@@ -1,0 +1,10 @@
+[package]
+name = "mana-clinical-engine"
+version.workspace = true
+edition.workspace = true
+description = "Stable ClinicalEngine trait — the contract between the clinical node and swappable engines"
+
+[dependencies]
+mana-types.workspace = true
+anyhow.workspace = true
+toml.workspace = true
